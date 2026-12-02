@@ -135,14 +135,81 @@ function renderEvents(){
   }
 
   $('eventList').innerHTML=html;
-  $('eventList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEvent(Number(b.dataset.edit)));$('eventList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteEvent(Number(b.dataset.delete)));
+  $('eventList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEvent(Number(b.dataset.edit)));
+  $('eventList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteEvent(Number(b.dataset.delete)));
 }
 
-function renderGifts(){let list=data.gifts;$('giftTable').innerHTML=list.length?`<table><thead><tr><th>Foto</th><th>Brinde</th><th>Disponível</th><th>Alerta mínimo</th><th>Status</th><th>Ações</th></tr></thead><tbody>${list.map(g=>`<tr><td>${g.photo?`<img class="gift-thumb" src="${esc(g.photo)}" alt="${esc(g.name)}">`:'<div class="gift-placeholder">Sem foto</div>'}</td><td>${esc(g.name)}</td><td>${g.stock}</td><td>${g.low}</td><td>${g.stock<=g.low?'<span class="stocklow">Estoque baixo</span>':'<span class="good">OK</span>'}</td><td><button class="soft" data-gedit="${g.id}">Editar</button> <button class="danger" data-gdel="${g.id}">Excluir</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Cadastre os brindes e suas quantidades de estoque.</div>';$('giftTable').querySelectorAll('[data-gedit]').forEach(b=>b.onclick=()=>openGift(Number(b.dataset.gedit)));$('giftTable').querySelectorAll('[data-gdel]').forEach(b=>b.onclick=()=>deleteGift(Number(b.dataset.gdel)));let history=[];data.events.forEach(e=>(e.uses\vert{}\vert{}[]).forEach(u=>history.push({date:e.date,title:e.title,gift:getGift(u.giftId)?.name\vert{}\vert{}'Brinde removido',qty:u.qty})));history.sort((a,b)=>b.date.localeCompare(a.date));$('history').innerHTML=history.length?`<table><thead><tr><th>Data</th><th>Evento</th><th>Brinde</th><th>Qtd.</th></tr></thead><tbody>${history.map(h=>`<tr><td>${h.date.split('-').reverse().join('/')}</td><td>${esc(h.title)}</td><td>${esc(h.gift)}</td><td>${h.qty}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma movimentação registrada ainda.</div>';stats();}
+function renderGifts(){let list=data.gifts;$('giftTable').innerHTML=list.length?`<table><thead><tr><th>Foto</th><th>Brinde</th><th>Disponível</th><th>Alerta mínimo</th><th>Status</th><th>Ações</th></tr></thead><tbody>${list.map(g=>`<tr><td>${g.photo?`<img class="gift-thumb" src="${esc(g.photo)}" alt="${esc(g.name)}">`:'<div class="gift-placeholder">Sem foto</div>'}</td><td>${esc(g.name)}</td><td>${g.stock}</td><td>${g.low}</td><td>${g.stock<=g.low?'<span class="stocklow">Estoque baixo</span>':'<span class="good">OK</span>'}</td><td><button class="soft" data-gedit="${g.id}">Editar</button> <button class="danger" data-gdel="${g.id}">Excluir</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Cadastre os brindes e suas quantidades de estoque.</div>';$('giftTable').querySelectorAll('[data-gedit]').forEach(b=>b.onclick=()=>openGift(Number(b.dataset.gedit)));$('giftTable').querySelectorAll('[data-gdel]').forEach(b=>b.onclick=()=>deleteGift(Number(b.dataset.gdel)));let history=[];data.events.forEach(e=>(e.uses||[]).forEach(u=>history.push({date:e.date,title:e.title,gift:getGift(u.giftId)?.name||'Brinde removido',qty:u.qty})));history.sort((a,b)=>b.date.localeCompare(a.date));$('history').innerHTML=history.length?`<table><thead><tr><th>Data</th><th>Evento</th><th>Brinde</th><th>Qtd.</th></tr></thead><tbody>${history.map(h=>`<tr><td>${h.date.split('-').reverse().join('/')}</td><td>${esc(h.title)}</td><td>${esc(h.gift)}</td><td>${h.qty}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma movimentação registrada ainda.</div>';stats();}
 function renderCategories(){$('categoryEditor').innerHTML=data.categories.map((c,i)=>`<div class="category-row"><input type="text" value="${esc(c.name)}" data-cn="${i}"><input type="color" value="${c.color}" data-cc="${i}"><button class="danger" data-cdel="${i}">Excluir</button></div>`).join('');$('categoryEditor').querySelectorAll('[data-cn]').forEach(el=>el.onchange=()=>{let i=+el.dataset.cn,old=data.categories[i].name,n=el.value.trim();if(!n)return alert('Informe um nome.');if(data.categories.some((c,j)=>c.name===n&&j!==i)){alert('Categoria já existe.');el.value=old;return;}data.categories[i].name=n;data.events.forEach(e=>{if(e.category===old)e.category=n});refresh();});$('categoryEditor').querySelectorAll('[data-cc]').forEach(el=>el.onchange=()=>{data.categories[+el.dataset.cc].color=el.value;refresh()});$('categoryEditor').querySelectorAll('[data-cdel]').forEach(el=>el.onclick=()=>{if(data.categories.length<2)return alert('Mantenha pelo menos uma categoria.');let c=data.categories[+el.dataset.cdel];if(data.events.some(e=>e.category===c.name)){if(!confirm('Eventos existentes dessa categoria serão transferidos para “Outros”. Continuar?'))return;let other=data.categories.find(x=>x.name==='Outros');if(!other){data.categories.push({name:'Outros',color:'#8792a6'});other=data.categories.at(-1)}data.events.forEach(e=>{if(e.category===c.name)e.category=other.name})}data.categories.splice(+el.dataset.cdel,1);refresh()});}
 function openModal(html){$('modal').innerHTML=html;$('backdrop').style.display='flex'}function closeModal(){$('backdrop').style.display='none'}$('backdrop').onclick=e=>{if(e.target===$('backdrop'))closeModal()};
 function openEvent(id,date){let old=data.events.find(e=>e.id===id),uses=old?(old.uses||[]).map(u=>({...u})):[];let cats=data.categories.map(c=>`<option ${old?.category===c.name?'selected':''}>${esc(c.name)}</option>`).join('');openModal(`<h2>${old?'Editar evento':'Novo evento'}</h2><div class="field"><label>Nome do evento *</label><input id="fTitle" value="${esc(old?.title||'')}" placeholder="Ex.: Feira de Saúde"></div><div class="two"><div class="field"><label>Data *</label><input id="fDate" type="date" value="${old?.date||date||dateStr(today)}"></div><div class="field"><label>Horário</label><input id="fTime" type="time" value="${old?.time||''}"></div></div><div class="two"><div class="field"><label>Categoria</label><select id="fCat">${cats}</select></div><div class="field"><label>Responsável</label><input id="fOwner" value="${esc(old?.owner||'')}"></div></div><div class="field"><label>Local</label><input id="fLocation" value="${esc(old?.location||'')}"></div><div class="field"><label>Descrição / observações</label><textarea id="fDesc" rows="3">${esc(old?.description||'')}</textarea></div><div class="field"><label>Brindes utilizados</label><div id="useList"></div><button class="soft" id="addUse">＋ Adicionar brinde</button><p class="small">Ao salvar, as quantidades serão abatidas do estoque. Editar o evento não gera baixa duplicada.</p></div><div class="modalfooter"><button class="soft" id="cancel">Cancelar</button><button class="primary" id="saveEvent">Salvar evento</button></div>`);
 function drawUses(){let box=$('useList');box.innerHTML=uses.map((u,i)=>`<div class="use-row"><select data-usegift="${i}">${data.gifts.map(g=>{let restored=(old?.uses||[]).filter(x=>x.giftId===g.id).reduce((s,x)=>s+x.qty,0);return `<option value="${g.id}" ${g.id===u.giftId?'selected':''}>${esc(g.name)} · disponível ${g.stock+restored}</option>`}).join('')}</select><input type="number" min="1" value="${u.qty}" data-useqty="${i}"><button class="danger" data-usex="${i}">×</button></div>`).join('');box.querySelectorAll('[data-usegift]').forEach(el=>el.onchange=()=>{uses[+el.dataset.usegift].giftId=+el.value;drawUses()});box.querySelectorAll('[data-useqty]').forEach(el=>el.onchange=()=>{uses[+el.dataset.useqty].qty=Math.max(1,Math.floor(Number(el.value)||1));drawUses()});box.querySelectorAll('[data-usex]').forEach(el=>el.onclick=()=>{uses.splice(+el.dataset.usex,1);drawUses()});}
 drawUses();$('addUse').onclick=()=>{if(!data.gifts.length)return alert('Cadastre primeiro um brinde na aba Brindes & Estoque.');uses.push({giftId:data.gifts[0].id,qty:1});drawUses()};$('cancel').onclick=closeModal;$('saveEvent').onclick=()=>{let title=$('fTitle').value.trim(),dt=$('fDate').value;if(!title||!dt)return alert('Informe o nome e a data.');let aggregated={};uses.forEach(u=>{if(u.giftId&&u.qty>0)aggregated[u.giftId]=(aggregated[u.giftId]||0)+Math.floor(Number(u.qty))});let newUses=Object.entries(aggregated).map(([giftId,qty])=>({giftId:Number(giftId),qty}));
 for(let u of newUses){let g=getGift(u.giftId);if(!g)return alert('Um brinde selecionado não existe mais.');let restore=old?(old.uses||[]).filter(x=>x.giftId===g.id).reduce((s,x)=>s+x.qty,0):0;if(u.qty>g.stock+restore)return alert(`Estoque insuficiente para ${g.name}. Disponível para este evento: ${g.stock+restore}`)}
-if(old)(old.uses||[]).forEach(u=>{let g=getGift(u.giftId);if(g)g.stock+=u.qty});newUses.forEach(u=>{let g=getGift(u.giftId);if(g)g.stock-=u.qty});let record={id:old?old.id:data.nextEventId++,title,date:dt,time:$('fTime').value,category:$('fCat').value,
+if(old)(old.uses||[]).forEach(u=>{let g=getGift(u.giftId);if(g)g.stock+=u.qty});newUses.forEach(u=>{let g=getGift(u.giftId);if(g)g.stock-=u.qty});let record={id:old?old.id:data.nextEventId++,title,date:dt,time:$('fTime').value,category:$('fCat').value,owner:$('fOwner').value.trim(),location:$('fLocation').value.trim(),description:$('fDesc').value.trim(),uses:newUses};if(old)data.events=data.events.map(e=>e.id===old.id?record:e);else data.events.push(record);closeModal();refresh();switchTab('calendar')};}
+function deleteEvent(id){let e=data.events.find(x=>x.id===id);if(!e)return;if(!confirm('Excluir evento e devolver os brindes utilizados ao estoque?'))return;(e.uses||[]).forEach(u=>{let g=getGift(u.giftId);if(g)g.stock+=u.qty});data.events=data.events.filter(x=>x.id!==id);refresh();}
+
+function openGift(id){
+  let g=getGift(id);
+  let photoVal=g?.photo||'';
+  openModal(`<h2>${g?'Editar brinde':'Cadastrar brinde'}</h2>
+    <div class="field"><label>Nome do brinde *</label><input id="gName" value="${esc(g?.name||'')}" placeholder="Ex.: Sacola personalizada"></div>
+    <div class="two">
+      <div class="field"><label>Estoque atual *</label><input id="gStock" type="number" min="0" value="${g?.stock??0}"></div>
+      <div class="field"><label>Alerta de estoque baixo</label><input id="gLow" type="number" min="0" value="${g?.low??10}"></div>
+    </div>
+    <div class="field">
+      <label>Foto do brinde</label>
+      <input id="gPhotoFile" type="file" accept="image/*">
+      <div class="photo-preview-box" id="gPhotoPreview"></div>
+    </div>
+    <div class="modalfooter"><button class="soft" id="gCancel">Cancelar</button><button class="primary" id="gSave">Salvar brinde</button></div>`);
+
+  function renderPhotoPreview(){
+    const box=$('gPhotoPreview');
+    if(!photoVal){
+      box.innerHTML='<span class="small">Nenhuma foto selecionada.</span>';
+      return;
+    }
+    box.innerHTML=`<img src="${esc(photoVal)}" alt="Prévia do brinde"><button type="button" class="soft" id="gRemovePhoto">Remover foto</button>`;
+    $('gRemovePhoto').onclick=()=>{
+      photoVal='';
+      $('gPhotoFile').value='';
+      renderPhotoPreview();
+    };
+  }
+  renderPhotoPreview();
+
+  $('gPhotoFile').onchange=async e=>{
+    const file=e.target.files?.[0];
+    if(!file)return;
+    try{
+      photoVal=await resizeImageToDataUrl(file);
+      renderPhotoPreview();
+    }catch(err){
+      alert(err?.message||'Não foi possível carregar a imagem.');
+      e.target.value='';
+    }
+  };
+
+  $('gCancel').onclick=closeModal;
+  $('gSave').onclick=()=>{
+    let name=$('gName').value.trim(),stock=Number($('gStock').value),low=Number($('gLow').value);
+    if(!name||!Number.isInteger(stock)||stock<0||!Number.isInteger(low)||low<0)return alert('Confira nome, estoque e alerta. Use números inteiros positivos.');
+    if(g){g.name=name;g.stock=stock;g.low=low;g.photo=photoVal;}
+    else data.gifts.push({id:data.nextGiftId++,name,stock,low,photo:photoVal});
+    closeModal();
+    refresh();
+  };
+}
+
+function deleteGift(id){let g=getGift(id);if(data.events.some(e=>(e.uses||[]).some(u=>u.giftId===id)))return alert('Este brinde tem histórico de utilização. Para manter o histórico, não é possível excluí-lo.');if(confirm(`Excluir o brinde “${g?.name}”?`)){data.gifts=data.gifts.filter(x=>x.id!==id);refresh()}}
+function newCategory(){openModal(`<h2>Adicionar categoria</h2><div class="field"><label>Nome</label><input id="newCatName" placeholder="Ex.: Ação externa"></div><div class="field"><label>Cor</label><input type="color" id="newCatColor" value="#5478c9" style="height:42px"></div><div class="modalfooter"><button class="soft" id="catCancel">Cancelar</button><button class="primary" id="catSave">Adicionar</button></div>`);$('catCancel').onclick=closeModal;$('catSave').onclick=()=>{let n=$('newCatName').value.trim();if(!n)return alert('Informe o nome da categoria.');if(data.categories.some(c=>c.name===n))return alert('Categoria já cadastrada.');data.categories.push({name:n,color:$('newCatColor').value});closeModal();refresh()}}
+function switchTab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['calendar','events','gifts','categories','backup'].forEach(x=>$(x+'Page').hidden=x!==t);if(t==='events')renderEvents();if(t==='gifts')renderGifts();if(t==='categories')renderCategories()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('prev').onclick=()=>{year--;renderCalendar()};$('next').onclick=()=>{year++;renderCalendar()};$('today').onclick=()=>{year=today.getFullYear();renderCalendar()};$('addEventTop').onclick=()=>openEvent(null,dateStr(today));$('quickCategory').onclick=$('addCategory').onclick=newCategory;$('addGift').onclick=()=>openGift(null);$('eventFilter').oninput=renderEvents;$('eventPeriodFilter').onchange=renderEvents;
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify({format:'calendar-backup-v1',exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`backup-calendario-eventos-${dateStr(today)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('import').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let json=JSON.parse(await file.text()),d=json.data||json;if(!Array.isArray(d.events)||!Array.isArray(d.gifts)||!Array.isArray(d.categories))throw new Error('Formato inválido');if(!confirm('Restaurar backup substituirá os dados atuais. Faça backup antes, se necessário. Continuar?'))return;data=d;refresh();alert('Backup restaurado com sucesso.')}catch(err){alert('Arquivo inválido ou incompatível.')}e.target.value=''};
+refresh();
+connectCloud();
+})();
+</script></body></html>
