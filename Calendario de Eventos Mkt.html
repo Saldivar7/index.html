@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calendário Anual de Eventos</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#202b3c;--muted:#748196;--line:#e5e9f0;--accent:#4d65c6;--accent2:#edf1ff;--red:#bd4848;--green:#31845d}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 13px;font-weight:650}button:hover{filter:brightness(.97)}.primary{background:var(--accent);color:#fff}.soft{background:#edf0f6;color:#35445e}.danger{background:#fff0f0;color:var(--red)}.outline{background:white;border:1px solid var(--line);color:#45546b}.top{background:white;border-bottom:1px solid var(--line);padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:5}.brand{font-weight:800;font-size:21px;letter-spacing:-.4px}.subtitle{color:var(--muted);font-size:12px;margin-top:3px}.nav{display:flex;gap:5px;flex-wrap:wrap}.nav button{background:transparent;color:#69778c}.nav button.active{background:var(--accent2);color:#3d56b9}.wrap{max-width:1400px;margin:auto;padding:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat,.panel,.month{background:var(--panel);border:1px solid var(--line);border-radius:13px}.stat{padding:14px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:6px}.panel{padding:16px;margin-bottom:14px}.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:13px}.toolbar h2,.panel h2{margin:0;font-size:16px}.yearControls{display:flex;align-items:center;gap:8px}.yearControls strong{font-size:21px;min-width:65px;text-align:center}.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.month{padding:11px;min-width:0}.month-title{font-weight:800;font-size:13px;margin-bottom:9px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.weekday{text-align:center;color:#8994a7;font-size:10px;padding:3px}.day{border-radius:6px;min-height:32px;padding:3px 2px;text-align:center;font-size:11px;background:#fafbfe;color:#526075;position:relative;cursor:pointer}.day.empty{background:transparent;cursor:default}.day.today{outline:1px solid #5169c5;font-weight:800}.day.has{background:#edf1ff;color:#3f57b7}.dots{display:flex;justify-content:center;gap:2px;margin-top:3px}.dot{height:5px;width:5px;border-radius:50%}.legend{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.chip{border-radius:30px;padding:5px 9px;font-size:11px;display:inline-block}.list{display:grid;gap:9px}.event-sections{display:grid;gap:18px}.event-group-title{margin:0 0 8px;font-size:13px;font-weight:750;color:#45546b;display:flex;align-items:center;gap:6px}.event{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:white;padding:12px}.event.past{opacity:.82;background:#fcfdff}.event h3{font-size:14px;margin:0}.event p{font-size:12px;color:var(--muted);margin:5px 0}.event-actions{display:flex;gap:6px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #edf0f5;vertical-align:middle}th{color:var(--muted);font-size:11px}input,select,textarea{border:1px solid #dce2eb;border-radius:8px;padding:9px;background:white;color:#273448;width:100%}label{display:block;font-size:12px;color:#748196;margin-bottom:5px}.field{margin:11px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalback{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modal{background:white;width:min(600px,100%);max-height:92vh;overflow:auto;padding:19px;border-radius:15px;box-shadow:0 20px 60px #0003}.modal h2{font-size:17px;margin:0 0 14px}.modalfooter{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.use-row{display:flex;gap:8px;align-items:center;margin:7px 0}.use-row select{flex:1}.use-row input{width:92px}.category-row{display:flex;gap:8px;align-items:center;margin:9px 0}.category-row input[type=text]{flex:1}.category-row input[type=color]{width:45px;height:36px;padding:2px}.notice{background:#f0f5ff;color:#4058b5;padding:10px 12px;border-radius:9px;font-size:12px;margin-bottom:13px}.empty{padding:14px;color:var(--muted);font-size:13px}.backuprow{display:flex;gap:8px;flex-wrap:wrap}.stocklow{color:#b94b4b;font-weight:700}.good{color:var(--green)}.filters-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filter{max-width:240px}.period-filter{max-width:220px}.muted{color:var(--muted)}.gift-thumb{width:46px;height:46px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f4f6fa;display:block}.gift-placeholder{width:46px;height:46px;border-radius:8px;border:1px dashed var(--line);background:#fafbfe;color:var(--muted);font-size:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}.photo-preview-box{display:flex;align-items:center;gap:12px;margin-top:8px}.photo-preview-box img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}@media(max-width:850px){.months{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.months{grid-template-columns:1fr}.two{grid-template-columns:1fr}.top{position:static}.wrap{padding:12px}.event{align-items:flex-start;flex-direction:column}.event-actions{align-self:flex-end}.filter,.period-filter{max-width:100%}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body><div id="app">
+<header class="top"><div><div class="brand">📅 Planejamento de Eventos</div><div class="subtitle">Calendário anual · Eventos · Controle de brindes</div></div><div class="nav"><button class="active" data-tab="calendar">Calendário</button><button data-tab="events">Eventos</button><button data-tab="gifts">Brindes & Estoque</button><button data-tab="categories">Categorias</button><button data-tab="backup">Backup</button></div><button class="primary" id="addEventTop">＋ Adicionar evento</button></header>
+<main class="wrap"><div class="notice" id="savedNotice">☁️ Calendário preparado para sincronização compartilhada. Configure a conexão online para ativar o uso em equipe.</div>
+<div class="stats"><div class="stat"><div class="label">Eventos neste ano</div><strong id="sEvents">0</strong></div><div class="stat"><div class="label">Próximos eventos</div><strong id="sUpcoming">0</strong></div><div class="stat"><div class="label">Itens cadastrados</div><strong id="sGiftKinds">0</strong></div><div class="stat"><div class="label">Total em estoque</div><strong id="sStock">0</strong></div></div>
+<section id="calendarPage"><div class="toolbar"><div class="yearControls"><button class="soft" id="prev">‹</button><strong id="year">2026</strong><button class="soft" id="next">›</button><button class="soft" id="today">Hoje</button></div><button class="outline" id="quickCategory">＋ Nova categoria</button></div><div class="months" id="months"></div><div class="legend" id="legend"></div></section>
+<section id="eventsPage" hidden><div class="panel"><div class="toolbar"><h2>Eventos cadastrados</h2><div class="filters-row"><select class="period-filter" id="eventPeriodFilter" aria-label="Filtrar eventos por período"><option value="all">Todos os eventos</option><option value="upcoming">Eventos que vão vir</option><option value="past">Eventos que já aconteceram</option></select><input class="filter" id="eventFilter" placeholder="Buscar evento..." /></div></div><div id="eventList" class="event-sections"></div></div></section>
+<section id="giftsPage" hidden><div class="panel"><div class="toolbar"><h2>Estoque de brindes</h2><button class="primary" id="addGift">＋ Cadastrar brinde</button></div><div id="giftTable"></div></div><div class="panel"><h2>Movimentações por evento</h2><div id="history"></div></div></section>
+<section id="categoriesPage" hidden><div class="panel"><div class="toolbar"><h2>Tipos de eventos e cores</h2><button class="primary" id="addCategory">＋ Categoria</button></div><p class="small">Edite nomes e cores. As mudanças são aplicadas aos eventos existentes dessa categoria.</p><div id="categoryEditor"></div></div></section>
+<section id="backupPage" hidden><div class="panel"><h2>Backup e restauração</h2><p>Faça download de uma cópia de seus eventos, categorias, brindes e estoque. Guarde o arquivo em um local seguro.</p><div class="backuprow"><button class="primary" id="export">⬇ Exportar backup (JSON)</button><button class="outline" id="import">⬆ Restaurar backup</button></div><p class="small" style="margin-top:12px">Recomendamos exportar um backup regularmente. O salvamento automático fica associado a este navegador e computador.</p><input type="file" id="fileInput" accept="application/json,.json" hidden></div></section>
+</main><div class="modalback" id="backdrop"><div class="modal" id="modal"></div></div></div>
+<script>
+(()=>{
+const KEY='eventCalendarPermanent_v1'; const today=new Date(); let year=today.getFullYear();
+// CONFIGURAÇÃO CLOUD: inserir URL e chave pública (anon/publishable) do projeto Supabase.
+const SUPABASE_URL='https://ukogelwdtzfiyujleipg.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_IUFciCrPczcwOKLHzWQJCg_W3eiwCf9';
+let cloud=null, cloudReady=false, cloudWriteTimer=null, remoteApplying=false, cloudChannel=null;
+const defaults={categories:[{name:'Eventos Institucionais',color:'#3978c8'},{name:'Eventos Internos',color:'#45a17a'},{name:'Marketing',color:'#9062c8'},{name:'Campanhas',color:'#df6268'},{name:'Feiras e Exposições',color:'#e59a43'},{name:'Outros',color:'#8792a6'}],gifts:[],events:[],nextGiftId:1,nextEventId:1};
+let data=load(); function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.events)&&Array.isArray(d.gifts)&&Array.isArray(d.categories))return d;}catch(e){}return structuredClone(defaults)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));const n=document.getElementById('savedNotice');if(n)n.textContent=cloudReady?'☁️ Salvando alterações na nuvem…':'💾 Salvo localmente neste navegador · Conexão compartilhada ainda não configurada';if(cloudReady&&!remoteApplying){clearTimeout(cloudWriteTimer);cloudWriteTimer=setTimeout(saveCloud,500)}}catch(e){alert('Não foi possível salvar. O armazenamento do navegador pode estar cheio. Faça um backup.')}}
+async function saveCloud(){if(!cloudReady||remoteApplying)return;try{const {error}=await cloud.from('calendario_compartilhado').upsert({id:1,payload:data,updated_at:new Date().toISOString()});if(error)throw error;const n=document.getElementById('savedNotice');if(n)n.textContent='☁️ Sincronizado com a equipe · '+new Date().toLocaleTimeString('pt-BR')}catch(e){const n=document.getElementById('savedNotice');if(n)n.textContent='⚠️ Falha na sincronização online. Os dados continuam salvos localmente. Verifique a conexão.';console.error(e)}}
+
+async function connectCloud(){
+  if(!window.supabase||SUPABASE_URL.startsWith('COLE_')||SUPABASE_ANON_KEY.startsWith('COLE_'))return;
+  try{
+    cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const {data:row,error}=await cloud.from('calendario_compartilhado').select('payload').eq('id',1).maybeSingle();
+    if(error)throw error;
+    if(row&&row.payload){
+      remoteApplying=true;
+      data=row.payload;
+      localStorage.setItem(KEY,JSON.stringify(data));
+      refresh();
+      remoteApplying=false;
+    }else{
+      await cloud.from('calendario_compartilhado').upsert({id:1,payload:data,updated_at:new Date().toISOString()},{onConflict:'id',ignoreDuplicates:true});
+    }
+    cloudReady=true;
+    const n=document.getElementById('savedNotice');
+    if(n)n.textContent='☁️ Calendário conectado e sincronizado com a equipe';
+    if(cloudChannel){await cloud.removeChannel(cloudChannel);cloudChannel=null;}
+    cloudChannel=cloud.channel('calendar-sync').on('postgres_changes',{event:'UPDATE',schema:'public',table:'calendario_compartilhado',filter:'id=eq.1'},payload=>{
+      if(payload.new?.payload){
+        remoteApplying=true;
+        data=payload.new.payload;
+        localStorage.setItem(KEY,JSON.stringify(data));
+        refresh();
+        remoteApplying=false;
+        const notice=document.getElementById('savedNotice');
+        if(notice)notice.textContent='☁️ Atualizado por outro usuário · '+new Date().toLocaleTimeString('pt-BR');
+      }
+    }).subscribe();
+  }catch(e){
+    remoteApplying=false;
+    cloudReady=false;
+    console.error('Cloud setup error:',e?.message||e,e);
+    const n=document.getElementById('savedNotice');
+    if(n)n.textContent='⚠️ Não foi possível conectar à nuvem. Mantendo dados locais até configurar o banco.';
+  }
+}
+
+function resizeImageToDataUrl(file,maxWidth=320,quality=0.82){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const scale=Math.min(1,maxWidth/img.width);
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=()=>reject(new Error('Não foi possível ler a imagem.'));
+      img.src=reader.result;
+    };
+    reader.onerror=()=>reject(new Error('Erro ao abrir o arquivo.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const category=n=>data.categories.find(c=>c.name===n)||{name:n||'Outros',color:'#8792a6'};
+const getGift=id=>data.gifts.find(g=>g.id===Number(id));
+function refresh(){renderCalendar();renderEvents();renderGifts();renderCategories();stats();save();}
+function stats(){ $('sEvents').textContent=data.events.filter(e=>new Date(e.date+'T00:00:00').getFullYear()===year).length;$('sUpcoming').textContent=data.events.filter(e=>e.date>=dateStr(today)).length;$('sGiftKinds').textContent=data.gifts.length;$('sStock').textContent=data.gifts.reduce((a,g)=>a+Number(g.stock||0),0);}
+function renderCalendar(){ $('year').textContent=year;let months=$('months');months.innerHTML='';const wd=['D','S','T','Q','Q','S','S'];for(let m=0;m<12;m++){const first=new Date(year,m,1).getDay(),days=new Date(year,m+1,0).getDate();let html=`<div class="month"><div class="month-title">${new Date(year,m,1).toLocaleDateString('pt-BR',{month:'long'})}</div><div class="grid">${wd.map(w=>`<div class="weekday">${w}</div>`).join('')}`;for(let i=0;i<first;i++)html+='<div class="day empty"></div>';for(let d=1;d<=days;d++){let ds=`${year}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,evs=data.events.filter(e=>e.date===ds);html+=`<div class="day ${evs.length?'has':''} ${ds===dateStr(today)?'today':''}" data-date="${ds}" title="${esc(evs.map(e=>e.title).join(' / '))}">${d}${evs.length?`<div class="dots">${evs.slice(0,5).map(e=>`<i class="dot" style="background:${category(e.category).color}"></i>`).join('')}</div>`:''}</div>`;}html+='</div></div>';months.insertAdjacentHTML('beforeend',html)}months.querySelectorAll('.day:not(.empty)').forEach(el=>el.onclick=()=>openEvent(null,el.dataset.date));$('legend').innerHTML=data.categories.map(c=>`<span class="chip" style="background:${c.color}22;color:${c.color}">${esc(c.name)}</span>`).join('');stats();}
+
+function renderEventCard(e,isPast){
+  let c=category(e.category),giftSummary=(e.uses||[]).map(u=>`${esc(getGift(u.giftId)?.name||'Brinde')} (${u.qty})`).join(', ');
+  return `<div class="event ${isPast?'past':''}" style="border-left-color:${c.color}"><div><h3>${esc(e.title)}</h3><p>${e.date.split('-').reverse().join('/')} ${e.time||''} · ${esc(e.location||'Local não informado')}</p><span class="chip" style="background:${c.color}20;color:${c.color}">${esc(e.category)}</span>${giftSummary?`<p>🎁 ${giftSummary}</p>`:''}</div><div class="event-actions"><button class="soft" data-edit="${e.id}">Editar</button><button class="danger" data-delete="${e.id}">Excluir</button></div></div>`;
+}
+
+function renderEvents(){
+  let q=($('eventFilter')?.value||'').toLowerCase();
+  let period=$('eventPeriodFilter')?.value||'all';
+  let refDate=dateStr(new Date());
+  let filtered=[...data.events].filter(e=>(e.title+' '+e.location+' '+e.category).toLowerCase().includes(q));
+  let upcoming=filtered.filter(e=>e.date>=refDate).sort((a,b)=>a.date.localeCompare(b.date));
+  let past=filtered.filter(e=>e.date<refDate).sort((a,b)=>b.date.localeCompare(a.date));
+
+  let html='';
+  if(period==='upcoming'){
+    html=upcoming.length
+      ?`<div><div class="event-group-title">🔜 Eventos que vão vir (${upcoming.length})</div><div class="list">${upcoming.map(e=>renderEventCard(e,false)).join('')}</div></div>`
+      :'<div class="empty">Nenhum evento futuro encontrado.</div>';
+  }else if(period==='past'){
+    html=past.length
+      ?`<div><div class="event-group-title">✅ Eventos que já aconteceram (${past.length})</div><div class="list">${past.map(e=>renderEventCard(e,true)).join('')}</div></div>`
+      :'<div class="empty">Nenhum evento passado encontrado.</div>';
+  }else{
+    if(!upcoming.length&&!past.length){
+      html='<div class="empty">Nenhum evento encontrado.</div>';
+    }else{
+      html+=`<div><div class="event-group-title">🔜 Eventos que vão vir (${upcoming.length})</div><div class="list">${upcoming.length?upcoming.map(e=>renderEventCard(e,false)).join(''):'<div class="empty">Nenhum evento que vai vir.</div>'}</div></div>`;
+      html+=`<div><div class="event-group-title">✅ Eventos que já aconteceram (${past.length})</div><div class="list">${past.length?past.map(e=>renderEventCard(e,true)).join(''):'<div class="empty">Nenhum evento que já aconteceu.</div>'}</div></div>`;
+    }
+  }
+
+  $('eventList').innerHTML=html;
+  $('eventList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEvent(Number(b.dataset.edit)));
+  $('eventList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteEvent(Number(b.dataset.delete)));
+}
+
+function renderGifts(){let list=data.gifts;$('giftTable').innerHTML=list.length?`<table><thead><tr><th>Foto</th><th>Brinde</th><th>Disponível</th><th>Alerta mínimo</th><th>Status</th><th>Ações</th></tr></thead><tbody>${list.map(g=>`<tr><td>${g.photo?`<img class="gift-thumb" src="${esc(g.photo)}" alt="${esc(g.name)}">`:'<div class="gift-placeholder">Sem foto</div>'}</td><td>${esc(g.name)}</td><td>${g.stock}</td><td>${g.low}</td><td>${g.stock<=g.low?'<span class="stocklow">Estoque baixo</span>':'<span class="good">OK</span>'}</td><td><button class="soft" data-gedit="${g.id}">Editar</button> <button class="danger" data-gdel="${g.id}">Excluir</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Cadastre os brindes e suas quantidades de estoque.</div>';$('giftTable').querySelectorAll('[data-gedit]').forEach(b=>b.onclick=()=>openGift(Number(b.dataset.gedit)));$('giftTable').querySelectorAll('[data-gdel]').forEach(b=>b.onclick=()=>deleteGift(Number(b.dataset.gdel)));let history=[];data.events.forEach(e=>(e.uses||[]).forEach(u=>history.push({date:e.date,title:e.title,gift:getGift(u.giftId)?.name||'Brinde removido',qty:u.qty})));history.sort((a,b)=>b.date.localeCompare(a.date));$('history').innerHTML=history.length?`<table><thead><tr><th>Data</th><th>Evento</th><th>Brinde</th><th>Qtd.</th></tr></thead><tbody>${history.map(h=>`<tr><td>${h.date.split('-').reverse().join('/')}</td><td>${esc(h.title)}</td><td>${esc(h.gift)}</td><td>${h.qty}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma movimentação registrada ainda.</div>';stats();}
+function renderCategories(){$('categoryEditor').innerHTML=data.categories.map((c,i)=>`<div class="category-row"><input type="text" value="${esc(c.name)}" data-cn="${i}"><input type="color" value="${c.color}" data-cc="${i}"><button class="danger" data-cdel="${i}">Excluir</button></div>`).join('');$('categoryEditor').querySelectorAll('[data-cn]').forEach(el=>el.onchange=()=>{let i=+el.dataset.cn,old=data.categories[i].name,n=el.value.trim();if(!n)return alert('Informe um nome.');if(data.categories.some((c,j)=>c.name===n&&j!==i)){alert('Categoria já existe.');el.value=old;return;}data.categories[i].name=n;data.events.forEach(e=>{if(e.category===old)e.category=n});refresh();});$('categoryEditor').querySelectorAll('[data-cc]').forEach(el=>el.onchange=()=>{data.categories[+el.dataset.cc].color=el.value;refresh()});$('categoryEditor').querySelectorAll('[data-cdel]').forEach(el=>el.onclick=()=>{if(data.categories.length<2)return alert('Mantenha pelo menos uma categoria.');let c=data.categories[+el.dataset.cdel];if(data.events.some(e=>e.category===c.name)){if(!confirm('Eventos existentes dessa categoria serão transferidos para “Outros”. Continuar?'))return;let other=data.categories.find(x=>x.name==='Outros');if(!other){data.categories.push({name:'Outros',color:'#8792a6'});other=data.categories.at(-1)}data.events.forEach(e=>{if(e.category===c.name)e.category=other.name})}data.categories.splice(+el.dataset.cdel,1);refresh()});}
+function openModal(html){$('modal').innerHTML=html;$('backdrop').style.display='flex'}function closeModal(){$('backdrop').style.display='none'}$('backdrop').onclick=e=>{if(e.target===$('backdrop'))closeModal()};
+function openEvent(id,date){let old=data.events.find(e=>e.id===id),uses=old?(old.uses||[]).map(u=>({...u})):[];let cats=data.categories.map(c=>`<option ${old?.category===c.name?'selected':''}>${esc(c.name)}</option>`).join('');openModal(`<h2>${old?'Editar evento':'Novo evento'}</h2><div class="field"><label>Nome do evento *</label><input id="fTitle" value="${esc(old?.title||'')}" placeholder="Ex.: Feira de Saúde"></div><div class="two"><div class="field"><label>Data *</label><input id="fDate" type="date" value="${old?.date||date||dateStr(today)}"></div><div class="field"><label>Horário</label><input id="fTime" type="time" value="${old?.time||''}"></div></div><div class="two"><div class="field"><label>Categoria</label><select id="fCat">${cats}</select></div><div class="field"><label>Responsável</label><input id="fOwner" value="${esc(old?.owner||'')}"></div></div><div class="field"><label>Local</label><input id="fLocation" value="${esc(old?.location||'')}"></div><div class="field"><label>Descrição / observações</label><textarea id="fDesc" rows="3">${esc(old?.description||'')}</textarea></div><div class="field"><label>Brindes utilizados</label><div id="useList"></div><button class="soft" id="addUse">＋ Adicionar brinde</button><p class="small">Ao salvar, as quantidades serão abatidas do estoque. Editar o evento não gera baixa duplicada.</p></div><div class="modalfooter"><button class="soft" id="cancel">Cancelar</button><button class="primary" id="saveEvent">Salvar evento</button></div>`);
+function drawUses(){let box=$('useList');box.innerHTML=uses.map((u,i)=>`<div class="use-row"><select data-usegift="${i}">${data.gifts.map(g=>{let restored=(old?.uses||[]).filter(x=>x.giftId===g.id).reduce((s,x)=>s+x.qty,0);return `<option value="${g.id}" ${g.id===u.giftId?'selected':''}>${esc(g.name)} · disponível ${g.stock+restored}</option>`}).join('')}</select><input type="number" min="1" value="${u.qty}" data-useqty="${i}"><button class="danger" data-usex="${i}">×</button></div>`).join('');box.querySelectorAll('[data-usegift]').forEach(el=>el.onchange=()=>{uses[+el.dataset.usegift].giftId=+el.value;drawUses()});box.querySelectorAll('[data-useqty]').forEach(el=>el.onchange=()=>{uses[+el.dataset.useqty].qty=Math.max(1,Math.floor(Number(el.value)||1));drawUses()});box.querySelectorAll('[data-usex]').forEach(el=>el.onclick=()=>{uses.splice(+el.dataset.usex,1);drawUses()});}
+drawUses();$('addUse').onclick=()=>{if(!data.gifts.length)return alert('Cadastre primeiro um brinde na aba Brindes & Estoque.');uses.push({giftId:data.gifts[0].id,qty:1});drawUses()};$('cancel').onclick=closeModal;$('saveEvent').onclick=()=>{let title=$('fTitle').value.trim(),dt=$('fDate').value;if(!title||!dt)return alert('Informe o nome e a data.');let aggregated={};uses.forEach(u=>{if(u.giftId&&u.qty>0)aggregated[u.giftId]=(aggregated[u.giftId]||0)+Math.floor(Number(u.qty))});let newUses=Object.entries(aggregated).map(([giftId,qty])=>({giftId:Number(giftId),qty}));
+for(let u of newUses){let g=getGift(u.giftId);if(!g)return alert('Um brinde selecionado não existe mais.');let restore=old?(old.uses||[]).filter(x=>x.giftId===g.id).reduce((s,x)=>s+x.qty,0):0;if(u.qty>g.stock+restore)return alert(`Estoque insuficiente para ${g.name}. Disponível para este evento: ${g.stock+restore}`)}
+if(old)(old.uses||[]).forEach(u=>{let g=getGift(u.giftId);if(g)g.stock+=u.qty});newUses.forEach(u=>{let g=getGift(u.giftId);if(g)g.stock-=u.qty});let record={id:old?old.id:data.nextEventId++,title,date:dt,time:$('fTime').value,category:$('fCat').value,owner:$('fOwner').value.trim(),location:$('fLocation').value.trim(),description:$('fDesc').value.trim(),uses:newUses};if(old)data.events=data.events.map(e=>e.id===old.id?record:e);else data.events.push(record);closeModal();refresh();switchTab('calendar')};}
+function deleteEvent(id){let e=data.events.find(x=>x.id===id);if(!e)return;if(!confirm('Excluir evento e devolver os brindes utilizados ao estoque?'))return;(e.uses||[]).forEach(u=>{let g=getGift(u.giftId);if(g)g.stock+=u.qty});data.events=data.events.filter(x=>x.id!==id);refresh();}
+
+function openGift(id){
+  let g=getGift(id);
+  let photoVal=g?.photo||'';
+  openModal(`<h2>${g?'Editar brinde':'Cadastrar brinde'}</h2>
+    <div class="field"><label>Nome do brinde *</label><input id="gName" value="${esc(g?.name||'')}" placeholder="Ex.: Sacola personalizada"></div>
+    <div class="two">
+      <div class="field"><label>Estoque atual *</label><input id="gStock" type="number" min="0" value="${g?.stock??0}"></div>
+      <div class="field"><label>Alerta de estoque baixo</label><input id="gLow" type="number" min="0" value="${g?.low??10}"></div>
+    </div>
+    <div class="field">
+      <label>Foto do brinde</label>
+      <input id="gPhotoFile" type="file" accept="image/*">
+      <div class="photo-preview-box" id="gPhotoPreview"></div>
+    </div>
+    <div class="modalfooter"><button class="soft" id="gCancel">Cancelar</button><button class="primary" id="gSave">Salvar brinde</button></div>`);
+
+  function renderPhotoPreview(){
+    const box=$('gPhotoPreview');
+    if(!photoVal){
+      box.innerHTML='<span class="small">Nenhuma foto selecionada.</span>';
+      return;
+    }
+    box.innerHTML=`<img src="${esc(photoVal)}" alt="Prévia do brinde"><button type="button" class="soft" id="gRemovePhoto">Remover foto</button>`;
+    $('gRemovePhoto').onclick=()=>{
+      photoVal='';
+      $('gPhotoFile').value='';
+      renderPhotoPreview();
+    };
+  }
+  renderPhotoPreview();
+
+  $('gPhotoFile').onchange=async e=>{
+    const file=e.target.files?.[0];
+    if(!file)return;
+    try{
+      photoVal=await resizeImageToDataUrl(file);
+      renderPhotoPreview();
+    }catch(err){
+      alert(err?.message||'Não foi possível carregar a imagem.');
+      e.target.value='';
+    }
+  };
+
+  $('gCancel').onclick=closeModal;
+  $('gSave').onclick=()=>{
+    let name=$('gName').value.trim(),stock=Number($('gStock').value),low=Number($('gLow').value);
+    if(!name||!Number.isInteger(stock)||stock<0||!Number.isInteger(low)||low<0)return alert('Confira nome, estoque e alerta. Use números inteiros positivos.');
+    if(g){g.name=name;g.stock=stock;g.low=low;g.photo=photoVal;}
+    else data.gifts.push({id:data.nextGiftId++,name,stock,low,photo:photoVal});
+    closeModal();
+    refresh();
+  };
+}
+
+function deleteGift(id){let g=getGift(id);if(data.events.some(e=>(e.uses||[]).some(u=>u.giftId===id)))return alert('Este brinde tem histórico de utilização. Para manter o histórico, não é possível excluí-lo.');if(confirm(`Excluir o brinde “${g?.name}”?`)){data.gifts=data.gifts.filter(x=>x.id!==id);refresh()}}
+function newCategory(){openModal(`<h2>Adicionar categoria</h2><div class="field"><label>Nome</label><input id="newCatName" placeholder="Ex.: Ação externa"></div><div class="field"><label>Cor</label><input type="color" id="newCatColor" value="#5478c9" style="height:42px"></div><div class="modalfooter"><button class="soft" id="catCancel">Cancelar</button><button class="primary" id="catSave">Adicionar</button></div>`);$('catCancel').onclick=closeModal;$('catSave').onclick=()=>{let n=$('newCatName').value.trim();if(!n)return alert('Informe o nome da categoria.');if(data.categories.some(c=>c.name===n))return alert('Categoria já cadastrada.');data.categories.push({name:n,color:$('newCatColor').value});closeModal();refresh()}}
+function switchTab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['calendar','events','gifts','categories','backup'].forEach(x=>$(x+'Page').hidden=x!==t);if(t==='events')renderEvents();if(t==='gifts')renderGifts();if(t==='categories')renderCategories()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('prev').onclick=()=>{year--;renderCalendar()};$('next').onclick=()=>{year++;renderCalendar()};$('today').onclick=()=>{year=today.getFullYear();renderCalendar()};$('addEventTop').onclick=()=>openEvent(null,dateStr(today));$('quickCategory').onclick=$('addCategory').onclick=newCategory;$('addGift').onclick=()=>openGift(null);$('eventFilter').oninput=renderEvents;$('eventPeriodFilter').onchange=renderEvents;
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify({format:'calendar-backup-v1',exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`backup-calendario-eventos-${dateStr(today)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('import').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let json=JSON.parse(await file.text()),d=json.data||json;if(!Array.isArray(d.events)||!Array.isArray(d.gifts)||!Array.isArray(d.categories))throw new Error('Formato inválido');if(!confirm('Restaurar backup substituirá os dados atuais. Faça backup antes, se necessário. Continuar?'))return;data=d;refresh();alert('Backup restaurado com sucesso.')}catch(err){alert('Arquivo inválido ou incompatível.')}e.target.value=''};
+refresh();
+connectCloud();
+})();
+</script></body></html>
