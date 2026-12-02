@@ -17,8 +17,8 @@
 (()=>{
 const KEY='eventCalendarPermanent_v1'; const today=new Date(); let year=today.getFullYear();
 // CONFIGURAÇÃO CLOUD: inserir URL e chave pública (anon/publishable) do projeto Supabase.
-const SUPABASE_URL='https://ukogelwdtzfiyujleipg.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_IUFciCrPczcwOKLHzWQJCg_W3eiwCf9';
+const SUPABASE_URL='sb_publishable_RYa4HwIjnAePir_6SbJkug_UZymTplh';
+const SUPABASE_ANON_KEY='https://lotewclvoclvkmyogbaz.supabase.co/rest/v1/';
 let cloud=null, cloudReady=false, cloudWriteTimer=null, remoteApplying=false, cloudChannel=null;
 const defaults={categories:[{name:'Eventos Institucionais',color:'#3978c8'},{name:'Eventos Internos',color:'#45a17a'},{name:'Marketing',color:'#9062c8'},{name:'Campanhas',color:'#df6268'},{name:'Feiras e Exposições',color:'#e59a43'},{name:'Outros',color:'#8792a6'}],gifts:[],events:[],nextGiftId:1,nextEventId:1};
 let data=load(); function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.events)&&Array.isArray(d.gifts)&&Array.isArray(d.categories))return d;}catch(e){}return structuredClone(defaults)}
